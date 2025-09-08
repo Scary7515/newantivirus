@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mobile Guard Antivirus - ZPlus CyberTech</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Meta Tags for Mobile -->
+    <meta name="description" content="Comprehensive mobile security application by ZPlus CyberTech. Protect your device from malware, spyware, and digital threats." />
+    <meta name="keywords" content="antivirus, mobile security, malware protection, ZPlus CyberTech, device optimization" />
+    <meta name="author" content="ZPlus CyberTech" />
+    
+    <!-- Mobile Web App Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mobile Guard" />
+    
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#06b6d4" />
+    <meta name="msapplication-navbutton-color" content="#06b6d4" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#06b6d4" />
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Mobile Guard Antivirus - ZPlus CyberTech" />
+    <meta property="og:description" content="Comprehensive mobile security application that protects smartphones and tablets from digital threats." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zpluscybertech.com" />
+    <meta property="og:image" content="/og-image.png" />
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mobile Guard Antivirus - ZPlus CyberTech" />
+    <meta name="twitter:description" content="Comprehensive mobile security application that protects smartphones and tablets from digital threats." />
+    <meta name="twitter:image" content="/twitter-image.png" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
